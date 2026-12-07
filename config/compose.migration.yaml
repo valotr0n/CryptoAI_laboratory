@@ -1,0 +1,17 @@
+services:
+  ollama:
+    image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    pull_policy: never
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui@sha256:ff7f7cbb4545aacec2c22d085b2bc406b299c119bd98747421124a1a6c03795f
+    pull_policy: never
+
+volumes:
+  ollama:
+    external: true
+    name: ollama
+
+  open-webui:
+    external: true
+    name: open-webui
