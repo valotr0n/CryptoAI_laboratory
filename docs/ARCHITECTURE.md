@@ -7,7 +7,7 @@
 | Ollama with Qwen3.5 4B | `127.0.0.1:11434` | `ollama` → `/root/.ollama` | NVIDIA GPU |
 | Open WebUI | `127.0.0.1:3000` | `open-webui` → `/app/backend/data` | CPU |
 
-Open WebUI uses `http://ollama:11434` inside Docker. The standalone containers share the `crypto-ai` bridge. The draft Compose project, named `crypto-ai-laboratory`, defines the same host ports and service URL and will provide its own default bridge and service DNS. Ollama is the only service with a GPU device request.
+Open WebUI uses `http://ollama:11434` inside the `crypto-ai-laboratory` Compose project's default bridge. Ollama is the only service with a GPU device request. The migration override connects both services to the original named volumes. The stopped standalone containers are retained for rollback.
 
 ## Planned components
 

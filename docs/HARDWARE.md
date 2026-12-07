@@ -20,6 +20,8 @@ The owner's earlier test of `qwen3.5:4b` used the `llamacpp` runner, a 4096-toke
 | GPU temperature | 36 °C | 42.8 °C |
 | GPU power | 26 W | 13.21 W |
 
-The readings are whole-device snapshots. Generation throughput remains unmeasured.
+The readings are whole-device snapshots.
+
+After Compose migration, Ollama reported that the loaded Qwen3.5 model's full size was in VRAM at a 4096-token context. A short warm request with thinking disabled and a 24-token limit measured 47.54 tokens/s during decoding. Total request time was 38.9 seconds, with 4748 of 6144 MiB in use across the device at the end. The preceding cold request timed out after 150 seconds. These timings describe individual requests.
 
 Use the 6144 MiB dedicated VRAM as the capacity budget. Keep the primary LLM on GPU at an initial context of 4096 tokens, one parallel request, and one loaded Ollama model. Keep Open WebUI, embeddings, forecasting, and sentiment workloads on CPU by default. Check RAM visible to Docker when adding CPU services.
